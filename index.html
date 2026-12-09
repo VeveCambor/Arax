@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arax — ručne kreslená fantasy stolná hra</title>
+    <meta
+      name="description"
+      content="Arax je stredoveká fantasy stolná hra vo vývoji. Tridsať úrovní, hrdinovia, bossovia a kampaň na dokončenie hry."
+    />
+    <meta name="theme-color" content="#1b1014" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Paytone+One&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      try {
+        var storedLang = localStorage.getItem("arax-lang");
+        if (storedLang === "en") {
+          document.documentElement.lang = "en";
+          document.title = "Arax — a hand-drawn fantasy board game";
+        }
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div class="progress" id="progress"></div>
+    <a class="skip" href="#uvod">
+      <span class="sk">Preskočiť na obsah</span>
+      <span class="en">Skip to content</span>
+    </a>
+
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="logo" href="#uvod">ARAX</a>
+        <div class="langs" role="group" aria-label="Jazyk / Language">
+          <button type="button" data-set-lang="sk" aria-pressed="true">SK</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <div class="wrap nav-wrap">
+        <nav
+          class="nav-scroll"
+          data-label-sk="Sekcie stránky"
+          data-label-en="Page sections"
+          aria-label="Sekcie stránky"
+        >
+          <a href="#uvod" aria-current="page"><span class="sk">Úvod</span><span class="en">Intro</span></a>
+          <a href="#pribeh"><span class="sk">Príbeh</span><span class="en">Story</span></a>
+          <a href="#mapa"><span class="sk">Mapa</span><span class="en">Map</span></a>
+          <a href="#urovne"><span class="sk">Úrovne</span><span class="en">Levels</span></a>
+          <a href="#hrdinovia"><span class="sk">Hrdinovia</span><span class="en">Heroes</span></a>
+          <a href="#bossovia"><span class="sk">Bossovia</span><span class="en">Bosses</span></a>
+          <a href="#bestiar"><span class="sk">Bestiár</span><span class="en">Bestiary</span></a>
+          <a href="#vybava"><span class="sk">Výbava</span><span class="en">Gear</span></a>
+          <a href="#tvorca"><span class="sk">Tvorca</span><span class="en">Creator</span></a>
+          <a href="#milniky"><span class="sk">Míľniky</span><span class="en">Milestones</span></a>
+          <a href="#podpora"><span class="sk">Podpora</span><span class="en">Support</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="uvod">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow">
+              <span class="sk">Stolná hra · vo vývoji od 2024</span>
+              <span class="en">A board game · in development since 2024</span>
+            </p>
+            <h1>ARAX</h1>
+            <p class="catch">
+              <span class="sk">Otvor bránu.<br />Svet za ňou sa ešte dokresľuje.</span>
+              <span class="en">Open the gate.<br />The world behind it is still being drawn.</span>
+            </p>
+            <p class="lede">
+              <span class="sk">Ručne kreslená stredoveká fantasy. Tridsať úrovní, jedenásť bossov a svet, ktorý ešte nemá poslednú čiaru.</span>
+              <span class="en">Hand-drawn medieval fantasy. Thirty levels, eleven bosses, and a world that still does not have its last line.</span>
+            </p>
+            <div class="cta">
+              <a class="btn" href="#mapa"><span class="sk">Vstúpiť do sveta</span><span class="en">Enter the world</span></a>
+              <a class="btn btn-ghost" href="#podpora"><span class="sk">Chcem pomôcť</span><span class="en">I want to help</span></a>
+            </div>
+          </div>
+          <figure class="shot">
+            <button type="button" class="zoom frame" aria-labelledby="cap-gate">
+              <img
+                src="assets/gate.png"
+                alt=""
+                width="1443"
+                height="901"
+                fetchpriority="high"
+              />
+            </button>
+            <figcaption id="cap-gate">
+              <span class="sk">Brána do Araxu.</span>
+              <span class="en">The gate to Arax.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <ul class="stats wrap">
+          <li><strong>30</strong><span class="sk">úrovní</span><span class="en">levels</span></li>
+          <li><strong>5+6</strong><span class="sk">bossov</span><span class="en">bosses</span></li>
+          <li><strong>12</strong><span class="sk">hrdinov</span><span class="en">heroes</span></li>
+          <li><strong>35</strong><span class="sk">príšer</span><span class="en">monsters</span></li>
+          <li><strong>15</strong><span class="sk">banditov</span><span class="en">bandits</span></li>
+          <li><strong>50</strong><span class="sk">zbraní</span><span class="en">weapons</span></li>
+        </ul>
+      </section>
+
+      <section class="section" id="pribeh">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="index">01</p>
+            <h2><span class="sk">Príbeh</span><span class="en">Story</span></h2>
+            <p class="deck">
+              <span class="sk">Od papierovej kresby po digitálny tím.</span>
+              <span class="en">From a drawing on paper to a small art team.</span>
+            </p>
+          </header>
+          <div class="panel split">
+            <div>
+              <p>
+                <span class="sk">Volám sa Milan Krištof a Arax vymýšľam od roku 2024. Doteraz som do hry vložil 4 600 € z vlastných peňazí. Navrhujem mechaniky, vyvažujem priebeh a všetko si najprv kreslím rukou na papier.</span>
+                <span class="en">My name is Milan Krištof, and I have been creating Arax since 2024. I have put €4,600 of my own money into the game so far. I design the mechanics, balance the play, and draw everything by hand on paper first.</span>
+              </p>
+              <p>
+                <span class="sk">Kresby potom digitálne prekresľuje a spracúva grafický tím — Lucia a Veronika. V roku 2025 krátko vypomohol aj Daniel.</span>
+                <span class="en">The drawings are then digitally redrawn and finished by the art team — Lucia and Veronika. Daniel helped briefly in 2025.</span>
+              </p>
+              <p>
+                <span class="sk">Cieľom je hru dokončiť a pripraviť ju na predstavenie vydavateľstvu.</span>
+                <span class="en">The aim is to finish the game and prepare it for a publisher.</span>
+              </p>
+            </div>
+            <div>
+              <blockquote>
+                <p>
+                  <span class="sk">„Väčšinu nápadov vytváram vo vlastnej hlave.“</span>
+                  <span class="en">“Most of my ideas come from my own imagination.”</span>
+                </p>
+                <cite>Milan Krištof</cite>
+              </blockquote>
+              <p class="chips-label">
+                <span class="sk">Inšpirácia</span>
+                <span class="en">Inspiration</span>
+              </p>
+              <ul class="chips">
+                <li>Gothic</li>
+                <li>Risen</li>
+                <li>Shakes and Fidget</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="mapa">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="index">02</p>
+            <h2><span class="sk">Mapa</span><span class="en">Map</span></h2>
+            <p class="deck">
+              <span class="sk">Svet, ktorým kampaň prechádza. Táto ukážka mapy je ešte rozpracovaná.</span>
+              <span class="en">The world the campaign crosses. This map preview is still in progress.</span>
+            </p>
+          </header>
+          <div class="stack">
+            <figure class="shot">
+              <button type="button" class="zoom frame" aria-labelledby="cap-map">
+                <img src="assets/map.png" alt="" width="1443" height="901" loading="lazy" />
+              </button>
+              <figcaption id="cap-map">
+                <span class="sk">Ukážka rozpracovanej mapy sveta Arax.</span>
+                <span class="en">Preview of the Arax world map in progress.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="urovne">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="index">03</p>
+            <h2><span class="sk">Úrovne</span><span class="en">Levels</span></h2>
+            <p class="deck">
+              <span class="sk">Kampaň má 30 úrovní, každá s vlastným prostredím. Z toho je 5 hlavných bossov a k nim ešte 6 vedľajších.</span>
+              <span class="en">The campaign has 30 levels, each with its own environment. Five of them are main bosses, with 6 more optional bosses besides.</span>
+            </p>
+          </header>
+          <div class="stack">
+            <figure class="shot">
+              <button type="button" class="zoom frame" aria-labelledby="cap-levels">
+                <img src="assets/levels.png" alt="" width="1443" height="901" loading="lazy" />
+              </button>
+              <figcaption id="cap-levels">
+                <span class="sk">Ukážky úrovní s vlastným prostredím.</span>
+                <span class="en">Level previews, each with its own setting.</span>
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom frame" aria-labelledby="cap-levels-2">
+                <img src="assets/levels-2.png" alt="" width="1443" height="901" loading="lazy" />
+              </button>
+              <figcaption id="cap-levels-2">
+                <span class="sk">Ďalšie prostredia tej istej kampane.</span>
+                <span class="en">More settings from the same campaign.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="hrdinovia">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="index">04</p>
+            <h2><span class="sk">Hrdinovia</span><span class="en">Heroes</span></h2>
+            <p class="deck">
+              <span class="sk">Arax má 12 hrdinov a trinásty sa pripravuje. Každý má vlastnú schopnosť.</span>
+              <span class="en">Arax has 12 heroes, and a thirteenth is in the works. Each hero has a unique ability.</span>
+            </p>
+          </header>
+          <div class="stack">
+            <figure class="shot">
+              <button type="button" class="zoom frame" aria-labelledby="cap-heroes">
+                <img src="assets/heroes.png" alt="" width="1443" height="901" loading="lazy" />
+              </button>
+              <figcaption id="cap-heroes">
+                <span class="sk">Ukážka hrdinov Araxu.</span>
+                <span class="en">A look at the heroes of Arax.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="bossovia">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="index">05</p>
+            <h2><span class="sk">Bossovia</span><span class="en">Bosses</span></h2>
+            <p class="deck">
+              <span class="sk">Päť hlavných bossov a šesť vedľajších bonusových. Bossovia majú vlastné minihry.</span>
+              <span class="en">Five main bosses and six extra bonus bosses. The bosses have minigames of their own.</span>
+            </p>
+          </header>
+          <div class="stack">
+            <figure class="shot">
+              <button type="button" class="zoom frame" aria-labelledby="cap-bosses">
+                <img src="assets/bosses.png" alt="" width="1443" height="901" loading="lazy" />
+              </button>
+              <figcaption id="cap-bosses">
+                <span class="sk">Ukážka bossov a ich miniher.</span>
+                <span class="en">A look at the bosses and their minigames.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="bestiar">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="index">06</p>
+            <h2><span class="sk">Bestiár</span><span class="en">Bestiary</span></h2>
+            <p class="deck">
+              <span class="sk">V hre stretnete 15 rôznych banditov a 35 príšer.</span>
+              <span class="en">The game includes 15 different bandits and 35 monsters.</span>
+            </p>
+          </header>
+          <div class="stack pair">
+            <figure class="shot">
+              <button type="button" class="zoom frame" aria-labelledby="cap-bandits">
+                <img src="assets/bandits.png" alt="" width="1443" height="901" loading="lazy" />
+              </button>
+              <figcaption id="cap-bandits">
+                <span class="sk">Ukážka banditov. V hre ich je 15.</span>
+                <span class="en">A look at the bandits. There are 15 of them.</span>
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom frame" aria-labelledby="cap-monsters">
+                <img src="assets/monsters.png" alt="" width="1443" height="901" loading="lazy" />
+              </button>
+              <figcaption id="cap-monsters">
+                <span class="sk">Ukážka príšer. V hre ich je 35.</span>
+                <span class="en">A look at the monsters. There are 35 of them.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="vybava">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="index">07</p>
+            <h2><span class="sk">Výbava</span><span class="en">Gear</span></h2>
+            <p class="deck">
+              <span class="sk">50 zbraní vrátane kúzelných žeziel, 23 zbrojí a zvieratká. Hra má aj vlastnú ekonomiku.</span>
+              <span class="en">50 weapons, including magical scepters, 23 pieces of armor, and pets. The game also has an economy of its own.</span>
+            </p>
+          </header>
+          <div class="panel">
+            <ul class="features">
+              <li>
+                <strong>Torius</strong>
+                <span class="sk">Lovec, ktorý predáva prastaré predmety.</span>
+                <span class="en">A hunter who sells ancient items.</span>
+              </li>
+              <li>
+                <strong class="sk">Kúzelník</strong><strong class="en">Wizard</strong>
+                <span class="sk">Predáva elixíry.</span>
+                <span class="en">Sells elixirs.</span>
+              </li>
+              <li>
+                <strong class="sk">Aréna</strong><strong class="en">Arena</strong>
+                <span class="sk">Vyzvete jedného z troch šampiónov.</span>
+                <span class="en">Challenge one of three champions.</span>
+              </li>
+              <li>
+                <strong class="sk">Kryštály</strong><strong class="en">Crystals</strong>
+                <span class="sk">Dávajú zbraniam pasívne bonusy.</span>
+                <span class="en">They grant weapons passive bonuses.</span>
+              </li>
+              <li>
+                <strong class="sk">Úlohy</strong><strong class="en">Quests</strong>
+                <span class="sk">V hre ich môžete plniť.</span>
+                <span class="en">You can complete them in the game.</span>
+              </li>
+              <li>
+                <strong class="sk">Obchod</strong><strong class="en">Trade</strong>
+                <span class="sk">Predmety vymeníte s hráčmi alebo ich predáte kováčovi.</span>
+                <span class="en">Trade items with other players, or sell them to the blacksmith.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="stack">
+            <figure class="shot">
+              <button type="button" class="zoom frame" aria-labelledby="cap-weapons">
+                <img src="assets/weapons.png" alt="" width="1443" height="901" loading="lazy" />
+              </button>
+              <figcaption id="cap-weapons">
+                <span class="sk">Ukážka zbraní. Spolu ich je 50.</span>
+                <span class="en">A look at the weapons. There are 50 in all.</span>
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom frame" aria-labelledby="cap-armor">
+                <img src="assets/armor.png" alt="" width="1443" height="901" loading="lazy" />
+              </button>
+              <figcaption id="cap-armor">
+                <span class="sk">Ukážka zbrojí. V hre ich je 23.</span>
+                <span class="en">A look at the armor. There are 23 pieces.</span>
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom frame" aria-labelledby="cap-scepters">
+                <img src="assets/scepters.png" alt="" width="1443" height="901" loading="lazy" />
+              </button>
+              <figcaption id="cap-scepters">
+                <span class="sk">Kúzelné žezlá, súčasť zbraní.</span>
+                <span class="en">Magical scepters, part of the weapons.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tvorca">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="index">08</p>
+            <h2><span class="sk">Tvorca</span><span class="en">Creator</span></h2>
+            <p class="deck">
+              <span class="sk">Za kampaňou stojí Milan Krištof, tvorca stolnej hry Arax.</span>
+              <span class="en">Behind the campaign is Milan Krištof, creator of the Arax board game.</span>
+            </p>
+          </header>
+          <div class="team">
+            <article>
+              <h3>Milan Krištof</h3>
+              <p>
+                <span class="sk">Autor hry. Mechaniky, vyváženie a prvé kresby na papier.</span>
+                <span class="en">The author. Mechanics, balance, and the first drawings on paper.</span>
+              </p>
+            </article>
+            <article>
+              <h3>
+                <span class="sk">Lucia a Veronika</span>
+                <span class="en">Lucia and Veronika</span>
+              </h3>
+              <p>
+                <span class="sk">Grafika. Digitálne prekreslenie a spracovanie kresieb.</span>
+                <span class="en">Art. They digitally redraw and finish the drawings.</span>
+              </p>
+            </article>
+            <article>
+              <h3>Daniel</h3>
+              <p>
+                <span class="sk">Kratšia výpomoc v roku 2025.</span>
+                <span class="en">Brief help in 2025.</span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="milniky">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="index">09</p>
+            <h2><span class="sk">Míľniky</span><span class="en">Milestones</span></h2>
+            <p class="deck">
+              <span class="sk">Získané peniaze pôjdu na dokončenie stolnej hry Arax.</span>
+              <span class="en">The funds raised will be used to complete the Arax board game.</span>
+            </p>
+          </header>
+          <div class="stack">
+            <figure class="shot">
+              <button type="button" class="zoom frame" aria-labelledby="cap-milestones">
+                <img src="assets/milestones.png" alt="" width="1443" height="901" loading="lazy" />
+              </button>
+              <figcaption id="cap-milestones">
+                <span class="sk">Tri míľniky kampane: grafika, testy a archív.</span>
+                <span class="en">Three campaign milestones: art, playtests, and the archive.</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <p class="badge bronze">1</p>
+              <h3><span class="sk">Grafika</span><span class="en">Art</span></h3>
+              <p class="sum">1 500 €</p>
+              <p>
+                <span class="sk">Financovanie grafiky na šesť mesiacov pre Veroniku a Luciu.</span>
+                <span class="en">Graphic design for Veronika and Lucia, for six months.</span>
+              </p>
+            </article>
+            <article class="card">
+              <p class="badge silver">2</p>
+              <h3><span class="sk">Testy</span><span class="en">Testing</span></h3>
+              <p class="sum">3 000 €</p>
+              <p>
+                <span class="sk">Tím testerov a materiál na výrobu prototypu.</span>
+                <span class="en">A team of playtesters and the materials for a prototype.</span>
+              </p>
+            </article>
+            <article class="card">
+              <p class="badge gold">3</p>
+              <h3><span class="sk">Archív</span><span class="en">Archive</span></h3>
+              <p class="sum">5 000 €</p>
+              <p>
+                <span class="sk">Web Arax Archív, 3D figúrky hrdinov, bossov a ďalších postáv a rezerva na ďalšie tri mesiace grafiky.</span>
+                <span class="en">The Arax Archive website, 3D miniatures of heroes, bosses, and other characters, plus a reserve for three more months of art.</span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="podpora">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="index">10</p>
+            <h2><span class="sk">Podpora</span><span class="en">Support</span></h2>
+            <p class="deck">
+              <span class="sk">Vyberte si konkrétny erb k príspevku. Meno v pravidlách je na želanie.</span>
+              <span class="en">Choose a specific crest for your contribution. A name in the rulebook is optional.</span>
+            </p>
+          </header>
+          <div class="stack">
+            <figure class="shot">
+              <button type="button" class="zoom frame" aria-labelledby="cap-crests">
+                <img src="assets/crests.png" alt="" width="1443" height="901" loading="lazy" />
+              </button>
+              <figcaption id="cap-crests">
+                <span class="sk">Erby za 5 €, 10 € a 20 €. Mená na zvitku sú vzor zápisu.</span>
+                <span class="en">Crests for €5, €10, and €20. The names on the scroll are examples.</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="panel crest-picker">
+            <svg class="crest-assets" width="0" height="0" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="crest-clip" clipPathUnits="userSpaceOnUse">
+                  <path d="M8 10H112V78C112 108 86 128 60 140C34 128 8 108 8 78Z" />
+                </clipPath>
+                <pattern id="crest-bronze" patternUnits="userSpaceOnUse" width="16" height="16" patternTransform="rotate(32)">
+                  <rect width="16" height="16" fill="#d39255" />
+                  <rect width="8" height="16" fill="#b56d36" />
+                </pattern>
+                <pattern id="crest-gold" patternUnits="userSpaceOnUse" width="16" height="16" patternTransform="rotate(32)">
+                  <rect width="16" height="16" fill="#ffe56b" />
+                  <rect width="8" height="16" fill="#f0c22e" />
+                </pattern>
+              </defs>
+            </svg>
+            <h3>
+              <span class="sk">Vyberte si erb</span>
+              <span class="en">Choose your crest</span>
+            </h3>
+            <fieldset>
+              <legend>
+                <span class="sk">Konkrétny erb k príspevku</span>
+                <span class="en">The crest for the contribution</span>
+              </legend>
+              <div class="crest-options">
+                <label class="crest-option">
+                  <input type="radio" name="crest-tier" value="bronze" checked />
+                  <span class="crest-card">
+                    <span class="crest-check" aria-hidden="true">✓</span>
+                    <span class="shield" data-crest="bronze"></span>
+                    <span class="price">5 €</span>
+                    <span class="sk">Bronzový</span>
+                    <span class="en">Bronze</span>
+                  </span>
+                </label>
+                <label class="crest-option">
+                  <input type="radio" name="crest-tier" value="silver" />
+                  <span class="crest-card">
+                    <span class="crest-check" aria-hidden="true">✓</span>
+                    <span class="shield" data-crest="silver"></span>
+                    <span class="price">10 €</span>
+                    <span class="sk">Strieborný</span>
+                    <span class="en">Silver</span>
+                  </span>
+                </label>
+                <label class="crest-option">
+                  <input type="radio" name="crest-tier" value="gold" />
+                  <span class="crest-card">
+                    <span class="crest-check" aria-hidden="true">✓</span>
+                    <span class="shield" data-crest="gold"></span>
+                    <span class="price">20 €</span>
+                    <span class="sk">Zlatý</span>
+                    <span class="en">Gold</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+            <div class="crest-preview">
+              <div class="shield" id="crest-preview-shield" data-crest="bronze"></div>
+              <div>
+                <p class="crest-kicker" id="crest-kicker"></p>
+                <p class="crest-name" id="crest-name" aria-live="polite"></p>
+                <p class="crest-hint" id="crest-hint"></p>
+              </div>
+            </div>
+            <fieldset>
+              <legend>
+                <span class="sk">Zápis pri erbe</span>
+                <span class="en">How the crest is listed</span>
+              </legend>
+              <div class="crest-styles">
+                <label>
+                  <input type="radio" name="crest-style" value="woman" checked />
+                  <span class="sk">Pre ženu</span>
+                  <span class="en">For a woman</span>
+                </label>
+                <label>
+                  <input type="radio" name="crest-style" value="man" />
+                  <span class="sk">Pre muža</span>
+                  <span class="en">For a man</span>
+                </label>
+                <label>
+                  <input type="radio" name="crest-style" value="anon" />
+                  <span class="sk">Bez mena</span>
+                  <span class="en">No name</span>
+                </label>
+              </div>
+            </fieldset>
+            <div class="crest-fields">
+              <label>
+                <span class="sk">Krstné meno</span>
+                <span class="en">First name</span>
+                <input id="crest-first" name="crest-first" maxlength="24" autocomplete="given-name" />
+              </label>
+              <label>
+                <span class="sk">Prvé písmeno priezviska</span>
+                <span class="en">First letter of the surname</span>
+                <input id="crest-last" name="crest-last" maxlength="1" autocomplete="off" />
+              </label>
+            </div>
+          </div>
+          <div class="panel">
+            <p>
+              <span class="sk">Finanční podporovatelia Araxu môžu za svoj príspevok získať erb. Na ukážke sú tri stupne: 5 €, 10 € a 20 €.</span>
+              <span class="en">Financial supporters of Arax can receive a crest for their contribution. The preview shows three tiers: €5, €10, and €20.</span>
+            </p>
+            <p>
+              <span class="sk">Kto chce byť uvedený menom, napíše krstné meno, medzeru a prvé písmeno priezviska. Môžete zostať aj v anonymite a meno nepridať. Zverejnené mená budú v zozname Finanční podporovatelia Araxu v pravidlách hry.</span>
+              <span class="en">Anyone who wants to be named can give a first name, a space, and the first letter of the surname. You can also stay anonymous and add no name. Published names will appear in the Arax Financial Supporters list in the rulebook.</span>
+            </p>
+            <p>
+              <span class="sk">Jana B. a Peter K. sú na obrázku len ako vzor, ako sa meno zapisuje.</span>
+              <span class="en">Jana B. and Peter K. are on the picture only as examples of how a name is written.</span>
+            </p>
+          </div>
+          <aside class="warning">
+            <p class="warn-mark" aria-hidden="true">!</p>
+            <div class="warn-copy">
+              <p>
+                <strong class="sk">Dôležité.</strong>
+                <strong class="en">Important.</strong>
+                <span class="sk">Príspevkami podporíte dokončenie Araxu a jeho prípravu na predstavenie vydavateľstvu.</span>
+                <span class="en">Your contribution supports the completion of Arax and its preparation for a publisher.</span>
+              </p>
+              <p>
+                <span class="sk">Nejde o kúpu ani získanie kópie hry.</span>
+                <span class="en">This is not a purchase of the game, and it is not a way to obtain a copy.</span>
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="logo">ARAX</p>
+        <p>
+          <span class="sk">Milan Krištof · grafika Lucia a Veronika</span>
+          <span class="en">Milan Krištof · art by Lucia and Veronika</span>
+        </p>
+        <p>
+          <span class="sk">Stolná hra vo vývoji od roku 2024.</span>
+          <span class="en">A board game in development since 2024.</span>
+        </p>
+      </div>
+    </footer>
+
+    <div class="lightbox" hidden>
+      <button
+        type="button"
+        class="lightbox-close"
+        data-label-sk="Zavrieť obrázok"
+        data-label-en="Close image"
+        aria-label="Zavrieť obrázok"
+      >
+        ×
+      </button>
+      <img alt="" />
+    </div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
